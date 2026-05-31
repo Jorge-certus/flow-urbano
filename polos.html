@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="polos.js" defer></script>
+    <link rel="stylesheet" href="style.css">
+    <title>POLOS</title>
+</head>
+
+<body>
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+    <image src="Imagen/polo2.jpg" alt="polo"width="300" height="380">
+    <image src="Imagen/polo3.jpg" alt="polo"width="300" height="380">
+    <image src="Imagen/polo4.jpg" alt="polo"width="300" height="380">
+    <image src="Imagen/polo5.jpg" alt="polo"width="300" height="380">
+    <image src="Imagen/polo6.jpg" alt="polo"width="300" height="380">
+    <image src="Imagen/polo7.jpg" alt="polo"width="300" height="380">
+    <image src="Imagen/polo8.jpg" alt="polo"width="300" height="380"> 
+    </div>
+<br>
+<br>
+    <div style="display: flex; justify-content: center;">
+
+    <!-- Polo -->
+    <div class="producto">
+      <h2>POLO</h2>
+      <p class="precio">S/ 30</p>
+
+      <label>Cantidad:</label>
+      <input type="number" id="polo" value="0" min="0">
+    
+
+        <div class="total">
+            Total: S/ <span id="total">0</span>
+        </div>
+    </div>
+    </div>
+  <button onclick="comprar()">Comprar</button>
+  <button onclick="window.location.href='index.html'">🏚️​​ Inicio</button>
+
+<script>
+    // Función para calcular el total
+function calcularTotal(){
+
+  let polo = parseInt(document.getElementById("polo").value) || 0;
+
+  let total = (polo * 30);
+
+  document.getElementById("total").textContent = total;
+}
+
+// Detectar cambios
+document.getElementById("polo").addEventListener("input", calcularTotal);
+
+// Función comprar
+function comprar(){
+
+  let total = document.getElementById("total").textContent;
+
+  if(total > 0){
+    alert("✅ Venta Exitosa\nTotal a Pagar: S/ " + total);
+  }else{
+    alert("⚠️ Debes Seleccionar al Menos un Producto");
+  }
+
+}
+</script>
+</body>
+</html>

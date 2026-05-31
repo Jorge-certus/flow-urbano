@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="poleras.js" defer></script>
+    <link rel="stylesheet" href="style.css">
+    <title>POLERAS</title>
+</head>
+
+<body>  
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+    <image src="Imagen/polera2.jpg" alt="polera"width="300" height="380">
+    <image src="Imagen/polera3.jpg" alt="polera"width="300" height="380">
+    <image src="Imagen/polera4.jpeg" alt="polera"width="300" height="380">
+    <image src="Imagen/polera5.jpg" alt="polera"width="300" height="380">
+    <image src="Imagen/polera6.jpg" alt="polera"width="300" height="380">
+    <image src="Imagen/polera7.jpg" alt="polera"width="300" height="380">
+    <image src="Imagen/polera8.jpg" alt="polera"width="300" height="380">
+    </div>
+<br>
+<br>
+    <div style="display: flex; justify-content: center;">
+    <!-- Polera -->
+    <div class="producto">
+      <h2>Polera</h2>
+      <p class="precio">S/ 60</p>
+
+      <label>Cantidad:</label>
+      <input type="number" id="polera" value="0" min="0">
+    
+
+        <div class="total">
+            Total: S/ <span id="total">0</span>
+        </div>
+    </div>
+    </div>
+  <button onclick="comprar()">Comprar</button>    
+  <button onclick="window.location.href='index.html'">🏚️​​ Inicio</button>
+
+<script>
+    // Función para calcular el total
+function calcularTotal(){
+
+  let polera = parseInt(document.getElementById("polera").value) || 0;
+
+  let total = (polera * 60);
+
+  document.getElementById("total").textContent = total;
+}
+
+// Detectar cambios
+document.getElementById("polera").addEventListener("input", calcularTotal);
+
+// Función comprar
+function comprar(){
+
+  let total = document.getElementById("total").textContent;
+
+  if(total > 0){
+    alert("✅ Venta Exitosa\nTotal a Pagar: S/ " + total);
+  }else{
+    alert("⚠️ Debes Seleccionar al Menos un Producto");
+  }
+
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="camisas.js" defer></script>
+    <link rel="stylesheet" href="style.css">
+    <title>CAMISAS</title>
+</head>
+
+<body>
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+        <image src="Imagen/camisa2.jpg" alt="negro"width="320" height="360">
+        <image src="Imagen/camisa3.jpg" alt="blanco" width="320" height="360">
+        <image src="Imagen/camisa4.jpg" alt="blanco" width="320" height="360">
+        <image src="Imagen/camisa5.jpg" alt="celeste" width="320" height="360">
+        <image src="Imagen/camisa6.jpg" alt="camisa"width="320" height="360">
+        <image src="Imagen/camisa7.jpg" alt="camisa"width="320" height="360">
+        <image src="Imagen/camisa8.jpg" alt="camisa"width="320" height="360">
+
+    </div>
+<br>
+<br>
+
+    <div style="display: flex; justify-content: center;">
+    <!-- Camisa -->
+    <div class="producto">
+      <h2>Camisa</h2>
+      <p class="precio">S/ 45</p>
+
+      <label>Cantidad:</label>
+      <input type="number" id="camisa" value="0" min="0">
+    
+
+        <div class="total">
+            Total: S/ <span id="total">0</span>
+        </div>
+    </div>
+    </div>
+  <button onclick="comprar()">Comprar</button>    
+  <button onclick="window.location.href='index.html'">🏚️​​ Inicio</button>
+
+<script>
+    // Función para calcular el total
+function calcularTotal(){
+
+  let camisa = parseInt(document.getElementById("camisa").value) || 0;
+
+  let total = (camisa * 45);
+
+  document.getElementById("total").textContent = total;
+}
+
+// Detectar cambios
+document.getElementById("camisa").addEventListener("input", calcularTotal);
+
+// Función comprar
+function comprar(){
+
+  let total = document.getElementById("total").textContent;
+
+  if(total > 0){
+    alert("✅ Venta Exitosa\nTotal a Pagar: S/ " + total);
+  }else{
+    alert("⚠️ Debes Seleccionar al Menos un Producto");
+  }
+
+}
+</script>
+</body>
+</html>
